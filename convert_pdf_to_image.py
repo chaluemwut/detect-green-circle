@@ -2,7 +2,7 @@ import os
 
 from pdf2image import convert_from_path
 
-pdf_path = 'pdf/38. Vanguard Small Cap Growth Index Fund (VBK).pdf'
+pdf_path = 'pdf/19.JPMorgan Large Cap Value Fund (JLVMX).pdf'
 output_dir = 'pdf_page_output'
 
 os.makedirs(output_dir, exist_ok=True)

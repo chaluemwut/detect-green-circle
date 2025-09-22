@@ -57,12 +57,18 @@ for stock, group in merged_df.groupby('stock_name'):
     merged['position'] = merged['position'].ffill()
     all_filled.append(merged)
 
+
+        
 filled_df = pd.concat(all_filled).sort_values(['stock_name', 'date'])
 filled_df['date'] = filled_df['date'].dt.strftime('%Y-%m')
 filled_df = filled_df[['stock_name', 'date', 'position']]
 filled_df['year'] = filled_df['date'].str[:4].astype(int)
 filled_df['month'] = filled_df['date'].str[5:].astype(int)
 filled_df = filled_df[['stock_name', 'date', 'year', 'month', 'position']]
+
+from add_to_google_sheet import AddToGoogleSheet
+add_google_sheet = AddToGoogleSheet()
+add_google_sheet.add(filled_df)
 
 filled_df.to_csv(OUTPUT_PATH, index=False, encoding='utf-8-sig')
 print(f"Saved CSV : {OUTPUT_PATH}")
